@@ -1,257 +1,266 @@
 # DBVerse
 
-**Git-Inspired Version Control and Collaboration Platform for Relational Databases**
+**Git-inspired version control and selective recovery for PostgreSQL databases.**
 
-_Every database change matters._
+DBVerse is a local-first research prototype developed as a final-year Computer Engineering project at Marathwada Mitra Mandal's Institute of Technology (MMIT), Pune, 2026–2027. It combines logical database versioning with transaction-aware change tracking and dependency-aware selective recovery.
 
-![Version](https://img.shields.io/badge/version-0.7.0-176752)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6)
-![React](https://img.shields.io/badge/React-20232A)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1)
-![Docker](https://img.shields.io/badge/Docker-2496ED)
-![Status](https://img.shields.io/badge/status-active_development-green)
-
-## Overview
-
-DBVerse is a Git-inspired database version-control platform designed to track, manage and compare the evolution of relational databases.
-
-Unlike traditional source-code version-control systems, DBVerse operates on database records and schemas, providing structured version history, logical snapshots, multi-level difference analysis and isolated database development branches.
-
-DBVerse operates as an external version-control layer without replacing the underlying database management system.
+**Semester 7 milestone:** v0.7.0 (Phases 1–7). Cloud hosting and shared team workspaces are planned for Semester 8.
 
 ## Features
 
-### Phase 1 — Core Version Control
+| Module | Functionality |
+|---|---|
+| Database Explorer | Inspect live tables, records and supported schema metadata |
+| Changes and Compare | Detect row-level INSERT, UPDATE, DELETE and supported schema differences |
+| Commits | Store complete logical snapshots, change sets and SHA-256 identifiers |
+| Branches | Create independent PostgreSQL database clones and switch branches |
+| Integrity | Verify stored commit hashes and ancestry references |
+| Activity | Capture transaction-associated row events and before/after values |
+| Recovery | Restore selected deleted records and their required missing parents from the same historical transaction |
+| Merge | Three-way reconciliation of compatible schemas and explicit conflict resolution |
+| Authentication | Persistent user accounts, sessions and private sample workspaces |
+| Benchmarking | Automated workloads with correctness assertions and CSV/JSON output |
 
-- PostgreSQL database connectivity
-- Database and schema explorer
-- Logical database snapshots
-- INSERT, UPDATE and DELETE detection
-- Row-level and column-level difference analysis
-- Schema-level difference analysis
-- Commit creation and persistent version history
-- Historical database version comparison
-- Modern, responsive developer workspace
+## Technology stack
 
-### Phase 2 — Branching and Version Integrity
+React, TypeScript, Vite, Node.js, Express, node-postgres, PostgreSQL 17, Docker Compose, SHA-256, scrypt and Node.js test runner.
 
-- Physically isolated PostgreSQL database branches
-- Branch creation and switching
-- Independent branch commit histories
-- Cross-branch version comparison
-- SHA-256-based commit integrity verification
-- Uncommitted change protection
-- Composite primary key comparison
+## Local setup (Windows)
 
-### Phase 3 — Continuous Change Tracking
+These instructions are for a fresh installation on a teammate's Windows laptop. All commands use PowerShell. Use `npm.cmd` instead of `npm` to avoid PowerShell script execution policy issues.
 
-- PostgreSQL trigger-based change capture
-- Transaction-aware row-level audit logging
-- Before-and-after record comparison
-- Primary key identification
-- Modified column detection
-- Branch-specific activity history
-- Filterable activity timeline
-- Automatic activity refresh
-- Physical database connection command
+### 1. Install prerequisites
 
-### Phase 4 — Dependency-Aware Selective Recovery
+- [Node.js](https://nodejs.org/en/download): Node.js 22 or 24 LTS recommended; the research benchmark ran on Node.js 20.19.6.
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/): use Linux containers and enable the WSL 2 backend.
+- [Git](https://git-scm.com/downloads): required for cloning and recommended for development.
+- [Visual Studio Code](https://code.visualstudio.com/download): optional editor.
 
-- Automatic foreign key dependency discovery
-- Recursive relational dependency resolution
-- Graph-based recovery execution ordering
-- Historical row reconstruction from audit events
-- Recovery preview and explicit confirmation
-- SHA-256 recovery plan fingerprinting
-- Primary key conflict detection
-- Cyclic dependency detection
-- Atomic transactional recovery
-- Rollback on constraint violations
-- Recovery operation auditing
-- Post-recovery data verification
+Enable hardware virtualization if Docker requires it. Approximately 8 GB RAM and 10–15 GB free disk space are recommended for local development. Separate PostgreSQL or pgAdmin installations are not required.
 
-### Phase 5 — Three-Way Merge and Conflict Resolution
+If WSL is missing, open PowerShell as Administrator and run `wsl --install`, restart if prompted, then run `wsl --update`. Launch Docker Desktop and wait until its engine is running.
 
-- Common ancestor identification through commit graph traversal
-- Three-way logical snapshot comparison
-- Automatic merging of independent column changes
-- Row-level and column-level conflict detection
-- INSERT-INSERT and UPDATE-DELETE conflict detection
-- Interactive manual conflict resolution
-- Dependency-aware SQL execution ordering
-- Atomic merge execution with transaction rollback
-- Two-parent merge commits
-- Backward-compatible SHA-256 integrity verification
-- Merge operation audit logging
-- Stale merge preview protection
+Verify the installations in a new terminal:
 
-### Phase 6 — Authentication and Private Workspaces
-
-- PostgreSQL-backed user registration and authentication
-- Salted scrypt password hashing
-- Persistent and revocable user sessions
-- Protected REST API endpoints
-- Account-specific database workspaces
-- Persistent active branch selection
-- Authenticated commit authorship
-- Browser-based sample database editing
-- Same-origin production deployment support
-- Registration and branch resource limits
-
-### Phase 7 — Performance Benchmarking
-
-- Automated experimental workload generation
-- Logical snapshot performance measurement
-- Row-level difference detection benchmarking
-- Commit hash computation benchmarking
-- Three-way merge algorithm evaluation
-- Transaction audit overhead measurement
-- Dependency graph ordering evaluation
-- Automated CSV and JSON result generation
-- Experimental correctness verification
-
-## Technology Stack
-
-| Component              | Technology                        |
-| ---------------------- | --------------------------------- |
-| Frontend               | React, TypeScript, Vite           |
-| Backend                | Node.js, Express, TypeScript      |
-| Database               | PostgreSQL                        |
-| Database connectivity  | Node-postgres                     |
-| Version representation | Logical snapshots and change sets |
-| Integrity verification | SHA-256                           |
-| Infrastructure         | Docker Compose                    |
-
-## System Architecture
-
-```mermaid
-flowchart TD
-    A[React Web Interface] --> B[Express REST API]
-    B --> C[Database Connection Manager]
-    C --> D[Target PostgreSQL Database]
-    D --> E[Logical Snapshot Engine]
-    E --> F[Difference Engine]
-    F --> G[Commit Manager]
-    G --> H[Version Metadata Database]
-    G --> I[Branch Manager]
-    I --> J[Isolated PostgreSQL Branches]
-    H --> K[History and Integrity Verification]
+```powershell
+node -v
+npm.cmd -v
+git --version
+docker --version
+docker compose version
+docker info
 ```
 
-## Getting Started
+### 2. Obtain the project
 
-### Prerequisites
+**Option A — Git clone (recommended for team development)**
 
-- Node.js
-- npm
-- Docker Desktop
-- Git
+Ensure the repository owner has granted your GitHub account access to the private repository. Authenticate with your own GitHub account if prompted.
 
-### Installation
-
-```bash
+```powershell
 git clone https://github.com/BaranguleSHAMBHU/DBVerse.git
 cd DBVerse
+```
+
+**Option B — ZIP archive**
+
+Extract the project ZIP into a directory of your choice and open the extracted project folder in PowerShell or VS Code. For example:
+
+```powershell
+cd D:\DBVerse\dbverse-starter
+```
+
+Adjust the path to match your actual extraction location. The current directory must contain `package.json`, `compose.yaml`, `server/`, `web/` and `db/`.
+
+### 3. Configure the environment
+
+Create the local backend environment file only if it does not already exist:
+
+```powershell
+if (-not (Test-Path server/.env)) {
+    Copy-Item server/.env.example server/.env
+}
+```
+
+The original local Compose configuration uses the following values in `server/.env`:
+
+```dotenv
+PORT=4000
+METADATA_URL=postgresql://dbverse:dbverse_local@127.0.0.1:5433/dbverse_meta
+DEMO_URL=postgresql://demo:demo_local@127.0.0.1:5434/shop_demo
+```
+
+These are disposable local development credentials, not production secrets. If the example file is missing, create `server/.env` with the above values after confirming they match your `compose.yaml`. Keep `NODE_ENV` unset or set to `development` for local use. Never commit a real `.env` file or use production credentials here.
+
+### 4. Start PostgreSQL
+
+Keep Docker Desktop running. From the project root:
+
+```powershell
 docker compose up -d --wait
+docker compose ps
 ```
 
-Create the backend environment configuration from `server/.env.example`.
+Both `metadata` and `target` services should be running and healthy. Docker downloads the PostgreSQL image on first use. The seed SQL is executed when the target volume is first initialized, not at every startup.
 
-```bash
-npm install
-npm run dev
+### 5. Install dependencies
+
+```powershell
+npm.cmd ci
 ```
 
-### Application URLs
+If the ZIP has no `package-lock.json`, use `npm.cmd install`. If `npm ci` reports an out-of-sync lock file, ask the maintainer to fix it or deliberately run `npm.cmd install` and review any lock-file changes before committing them.
 
-- Frontend: http://localhost:5173
-- Backend: http://127.0.0.1:4000
-- Health check: http://127.0.0.1:4000/api/health
+DBVerse uses npm workspaces, so run installation from the root rather than separately in `server` and `web`.
 
-## Testing
+### 6. Verify the installation
 
-```bash
-npm run test
-npm run build
+```powershell
+npm.cmd run test
+npm.cmd run build
 ```
 
-## Experimental Validation
+The Phase 7 setup is expected to include 25 unit tests. Verify the actual results on your machine. Both server and frontend builds should complete without errors.
 
-The prototype has successfully detected an externally executed PostgreSQL UPDATE operation on an isolated feature branch.
+Optional source-format check (if configured):
 
-| Parameter       | Observed Result |
-| --------------- | --------------- |
-| Table           | products        |
-| Primary key     | 1               |
-| Operation       | UPDATE          |
-| Modified column | price           |
-| Previous value  | 4500.00         |
-| Updated value   | 4600.00         |
+```powershell
+npm.cmd run format:check
+```
 
-Further functional validation and performance benchmarking are part of ongoing development.
+### 7. Start DBVerse
 
-### Selective Recovery Experiment
+```powershell
+npm.cmd run dev
+```
 
-A controlled three-table relational dataset was used
-to evaluate dependency-aware recovery following a
-cascading deletion.
+Keep this terminal running. Open [http://localhost:5173](http://localhost:5173) in your browser.
 
-| Evaluation parameter                  | Result    |
-| ------------------------------------- | --------- |
-| Deleted records                       | 3         |
-| Automatically identified dependencies | 2         |
-| Successfully restored records         | 3         |
-| Unaffected records preserved          | 3         |
-| Partial restoration on failure        | None      |
-| Duplicate recovery                    | Rejected  |
-| Net differences after recovery        | 0         |
-| Automated unit tests                  | 11 passed |
+The public API status endpoint at [http://127.0.0.1:4000/api/status](http://127.0.0.1:4000/api/status) should return `{"ok":true}`. Protected workspace APIs require an authenticated session.
 
-## Development Roadmap
+| Service | Local address / port |
+|---|---|
+| React / Vite | `http://localhost:5173` |
+| Express API | `http://127.0.0.1:4000` |
+| Metadata PostgreSQL | `127.0.0.1:5433` (`dbverse_meta`) |
+| Target PostgreSQL | `127.0.0.1:5434` (`shop_demo` and managed workspace databases) |
 
-- [x] Phase 1 — Foundation and logical version control
-- [x] Phase 2 — Database branching and commit integrity
-- [x] Phase 3 — Continuous change tracking and audit logs
-- [x] Phase 4 — Dependency-aware selective recovery
-- [ ] Phase 5 — Three-way merging and conflict detection
-- [ ] Phase 6 — Authentication and security
-- [ ] Phase 7 — Performance evaluation and benchmarking
-- [ ] Phase 8 — Final integration and research documentation
+## First-time use
 
-## Current Limitations
+1. Open DBVerse and select **Create account**.
+2. Register with your name, email and a new password of at least 12 characters. Do not reuse an important password.
+3. Navigate to **Connections** and select **Create sample workspace**.
+4. Inspect the synthetic dataset in **Explorer**.
+5. Create a baseline commit with the message `Initial database baseline`.
+6. Enable audit capture in **Activity** before making changes you want recorded.
+7. In **Connections**, use the sample product editor to modify a product's price or stock.
+8. Inspect the resulting **Changes** and **Activity** entries. Create a second commit and compare the two versions.
+9. Commit pending changes before creating a new branch, e.g. `feature-testing`. Switch to it, edit a product and commit; then switch to `main` and verify the original values remain unchanged.
 
-- PostgreSQL-only support.
-- Snapshot-based tracking captures net changes rather than every intermediate operation.
-- Initial branch management is restricted to the local sample environment.
-- Advanced merge, recovery and multi-user authentication remain under development.
-- Large-scale performance evaluation is pending.
+Recovery and merging require appropriate deleted-row and divergent-branch scenarios; opening their pages alone does not validate these operations. Use disposable synthetic data for demonstrations.
 
-## Research Objectives
+Every installation has its own local Docker volumes. Cloning or extracting the source does not copy another teammate's accounts, commits, branches, audit history or benchmarks. Each teammate must register and create their own workspace. Email verification and password recovery are not implemented in this prototype.
 
-DBVerse investigates logical database versioning, multi-level differential analysis and dependency-aware database recovery.
+## Daily usage
 
-Research novelty and potential intellectual property claims are subject to further implementation, experimental evaluation and prior-art assessment.
+Start Docker Desktop, open PowerShell in the project root and run:
 
-## Development Team
+```powershell
+docker compose up -d --wait
+npm.cmd run dev
+```
 
-| Name              | Roll Number |
-| ----------------- | ----------- |
-| Shambhu Barangule | BEA12       |
-| Shreya Nikam      | BEB08       |
-| Roshan Patil      | BEB12       |
-| Vishakha Chavan   | BEB64       |
+Open `http://localhost:5173` and sign in. To stop, press `Ctrl+C` in the development terminal, then run:
 
-**Project Guide:** Dr. S. G. Rathod
+```powershell
+docker compose stop
+```
 
-Department of Computer Engineering  
-Marathwada Mitramandal's Institute of Technology, Pune  
-Savitribai Phule Pune University  
-Academic Year 2026–2027
+This preserves the databases. `docker compose down` also retains named volumes by default, but removes containers and networks.
 
-## Repository Notice
+> **Warning:** Do not run `docker compose down -v` or manually delete Docker volumes unless you intend to permanently erase the local databases, accounts, commits and audit history.
 
-This repository contains an academic research project under active development. Public distribution and licensing decisions are pending institutional and intellectual property review.
+## Research benchmarks (optional)
 
----
+Stop the development server with `Ctrl+C`, leave PostgreSQL running, and execute:
 
-**DBVerse — Track. Commit. Compare. Collaborate.**
+```powershell
+npm.cmd run benchmark
+```
+
+The full benchmark uses 65 workload configurations and seven recorded repetitions each (455 trials). It measures snapshot capture, difference detection, commit hashing, three-way merge computation, audit overhead and dependency ordering. The utility uses an isolated temporary database for its PostgreSQL experiments.
+
+Results are generated in a timestamped run directory under `../evidence/phase-7/`, relative to the project root:
+
+```text
+raw.csv
+summary.csv
+audit_overhead.csv
+snapshot_payload_bytes.csv
+run.json
+```
+
+Timing results vary by hardware and software configuration. Keep each run separate and record the source revision. The recovery-ordering and merge-computation benchmarks do not measure full end-to-end recovery or merge execution.
+
+## Troubleshooting
+
+| Problem | Action |
+|---|---|
+| `npm.ps1 cannot be loaded` | Use `npm.cmd` |
+| Node or Docker command not found | Install the required software and reopen the terminal |
+| Cannot connect to Docker daemon | Start Docker Desktop and check `docker info` |
+| WSL or virtualization error | Update WSL and enable virtualization if required |
+| `ECONNREFUSED` on 5433 or 5434 | Run `docker compose up -d --wait` and check container logs |
+| Port 4000 or 5173 already in use | Stop the conflicting application, then restart DBVerse on its configured ports |
+| `no configuration file provided` | Run commands from the directory containing `compose.yaml` |
+| `401 Unauthorized` | Sign in before accessing protected APIs |
+| Dependency or build error | Check Node version, run `npm.cmd ci`, and inspect the first reported error |
+| Branch cloning fails due to active sessions | Close external SQL sessions connected to the source database and retry |
+
+Useful diagnostics:
+
+```powershell
+docker compose ps
+docker compose logs --tail 50 metadata
+docker compose logs --tail 50 target
+docker compose exec metadata pg_isready -U dbverse -d dbverse_meta
+docker compose exec target pg_isready -U demo -d shop_demo
+netstat -ano | findstr :4000
+netstat -ano | findstr :5173
+```
+
+## Repository structure
+
+```text
+server/src/                Express API, services, repositories and algorithms
+server/src/benchmarks/     Automated benchmark utility
+server/.env.example        Local environment template
+web/src/                   React interface
+db/seed.sql                Synthetic PostgreSQL seed data
+compose.yaml               Local database services
+package.json               npm workspace commands
+package-lock.json          Locked dependencies
+README.md                  Project documentation
+```
+
+## Current scope and limitations
+
+- PostgreSQL-only managed sample workspaces; custom external database connections are disabled in this release.
+- Full logical snapshots, physical database cloning, primary-key-based row comparison and a 10,000-row snapshot limit.
+- Audit capture covers supported row INSERT, UPDATE and DELETE operations, not comprehensive DDL or TRUNCATE capture. Audit history is not tamper-proof.
+- Recovery supports selected deleted rows and required missing parents from the same historical transaction; UPDATE reversal and cyclic dependency recovery are not supported.
+- Merge requires compatible schemas and is subject to application change/conflict limits. Data application and merge commit recording are separate steps.
+- Local research prototype, not a production-ready multi-tenant service. Use synthetic data and keep service ports local.
+
+## Development roadmap
+
+Phases 1–7 cover logical versioning, isolated branching, integrity, transaction-aware auditing, dependency-aware recovery, three-way merging, authentication and benchmarking. Semester 8 priorities include incremental snapshot storage, audit optimization, broader recovery capabilities, shared team workspaces, further experimental evaluation and secure cloud deployment.
+
+## Project team
+
+- Shambhu Barangule
+- Shreya Nikam
+- Roshan Patil
+- Vishakha Chavan
+
+Academic project. Keep the repository private pending team and institutional intellectual-property review. Do not commit `node_modules/`, `.env`, real credentials, personal data, database dumps or private research evidence. Public distribution and licensing are subject to team and institutional approval.
