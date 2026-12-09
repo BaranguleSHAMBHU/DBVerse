@@ -4,6 +4,7 @@ import { connectDatabase, exclusive, workspaceState } from '../services/connecti
 import { createCommit, compareVersions, verifyHistory } from '../services/commitService.js';
 import { createBranch, switchBranch } from '../services/branchService.js';
 import { getWorkspace, getVersions } from '../services/workspaceService.js';
+import { getActivity, enableActivity } from '../services/auditService.js';
 
 export const apiRouter = express.Router();
 
@@ -77,5 +78,19 @@ apiRouter.get(
   '/integrity',
   route(async (_request, response) => {
     response.json(await exclusive(verifyHistory));
+  })
+);
+
+apiRouter.get(
+  '/activity',
+  route(async (_request, response) => {
+    response.json(await exclusive(getActivity));
+  })
+);
+
+apiRouter.post(
+  '/activity/enable',
+  route(async (_request, response) => {
+    response.json(await exclusive(enableActivity));
   })
 );

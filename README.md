@@ -2,9 +2,9 @@
 
 **Git-Inspired Version Control and Collaboration Platform for Relational Databases**
 
-*Every database change matters.*
+_Every database change matters._
 
-![Version](https://img.shields.io/badge/version-0.2.0-176752)
+![Version](https://img.shields.io/badge/version-0.3.0-176752)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6)
 ![React](https://img.shields.io/badge/React-20232A)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1)
@@ -43,17 +43,29 @@ DBVerse operates as an external version-control layer without replacing the unde
 - Uncommitted change protection
 - Composite primary key comparison
 
+### Phase 3 — Continuous Change Tracking
+
+- PostgreSQL trigger-based change capture
+- Transaction-aware row-level audit logging
+- Before-and-after record comparison
+- Primary key identification
+- Modified column detection
+- Branch-specific activity history
+- Filterable activity timeline
+- Automatic activity refresh
+- Physical database connection command
+
 ## Technology Stack
 
-| Component | Technology |
-|---|---|
-| Frontend | React, TypeScript, Vite |
-| Backend | Node.js, Express, TypeScript |
-| Database | PostgreSQL |
-| Database connectivity | Node-postgres |
+| Component              | Technology                        |
+| ---------------------- | --------------------------------- |
+| Frontend               | React, TypeScript, Vite           |
+| Backend                | Node.js, Express, TypeScript      |
+| Database               | PostgreSQL                        |
+| Database connectivity  | Node-postgres                     |
 | Version representation | Logical snapshots and change sets |
-| Integrity verification | SHA-256 |
-| Infrastructure | Docker Compose |
+| Integrity verification | SHA-256                           |
+| Infrastructure         | Docker Compose                    |
 
 ## System Architecture
 
@@ -112,14 +124,14 @@ npm run build
 
 The prototype has successfully detected an externally executed PostgreSQL UPDATE operation on an isolated feature branch.
 
-| Parameter | Observed Result |
-|---|---|
-| Table | products |
-| Primary key | 1 |
-| Operation | UPDATE |
-| Modified column | price |
-| Previous value | 4500.00 |
-| Updated value | 4600.00 |
+| Parameter       | Observed Result |
+| --------------- | --------------- |
+| Table           | products        |
+| Primary key     | 1               |
+| Operation       | UPDATE          |
+| Modified column | price           |
+| Previous value  | 4500.00         |
+| Updated value   | 4600.00         |
 
 Further functional validation and performance benchmarking are part of ongoing development.
 
@@ -127,7 +139,7 @@ Further functional validation and performance benchmarking are part of ongoing d
 
 - [x] Phase 1 — Foundation and logical version control
 - [x] Phase 2 — Database branching and commit integrity
-- [ ] Phase 3 — Continuous change tracking and audit logs
+- [x] Phase 3 — Continuous change tracking and audit logs
 - [ ] Phase 4 — Dependency-aware selective recovery
 - [ ] Phase 5 — Three-way merging and conflict detection
 - [ ] Phase 6 — Authentication and security
@@ -150,12 +162,12 @@ Research novelty and potential intellectual property claims are subject to furth
 
 ## Development Team
 
-| Name | Roll Number |
-|---|---|
-| Shambhu Barangule | BEA12 |
-| Shreya Nikam | BEB08 |
-| Roshan Patil | BEB12 |
-| Vishakha Chavan | BEB64 |
+| Name              | Roll Number |
+| ----------------- | ----------- |
+| Shambhu Barangule | BEA12       |
+| Shreya Nikam      | BEB08       |
+| Roshan Patil      | BEB12       |
+| Vishakha Chavan   | BEB64       |
 
 **Project Guide:** Dr. S. G. Rathod
 

@@ -26,6 +26,7 @@ import CommitsPage from './pages/CommitsPage';
 import ComparePage from './pages/ComparePage';
 import BranchesPage from './pages/BranchesPage';
 import ConnectionsPage, { type ConnectionForm } from './pages/ConnectionsPage';
+import ActivityPage from './pages/ActivityPage';
 
 const pages = [
   { name: 'Overview', icon: LayoutDashboard, desc: 'Your database, versioned.' },
@@ -39,6 +40,11 @@ const pages = [
   { name: 'Compare', icon: GitCompare, desc: 'See exactly what changed between two versions.' },
   { name: 'Branches', icon: GitBranch, desc: 'Independent development paths.' },
   { name: 'Connections', icon: Database, desc: 'Connect and manage your database workspace.' },
+  {
+    name: 'Activity',
+    icon: Activity,
+    desc: 'Inspect committed database operations and transaction history.',
+  },
 ] as const;
 
 type Page = (typeof pages)[number]['name'];
@@ -217,19 +223,21 @@ export default function App() {
           <ChevronDown size={14} />
         </div>
         <div className="nav-label">WORKSPACE</div>
-        {pages.slice(0, 6).map((item) => (
-          <button
-            key={item.name}
-            className={`nav ${page === item.name ? 'active' : ''}`}
-            onClick={() => navigate(item.name)}
-          >
-            <item.icon size={18} />
-            {item.name}
-            {item.name === 'Changes' && changeCount > 0 && (
-              <span className="nav-count">{changeCount}</span>
-            )}
-          </button>
-        ))}
+        {pages
+          .filter((item) => item.name !== 'Connections')
+          .map((item) => (
+            <button
+              key={item.name}
+              className={`nav ${page === item.name ? 'active' : ''}`}
+              onClick={() => navigate(item.name)}
+            >
+              <item.icon size={18} />
+              {item.name}
+              {item.name === 'Changes' && changeCount > 0 && (
+                <span className="nav-count">{changeCount}</span>
+              )}
+            </button>
+          ))}
         <div className="nav-label lower">MANAGE</div>
         <button
           className={`nav ${page === 'Connections' ? 'active' : ''}`}
@@ -393,6 +401,19 @@ export default function App() {
               onNameChange={setBranchName}
               onSwitch={switchBranch}
               onCreate={createBranch}
+              onConnect={openConnections}
+            />
+          )}
+          {page === 'Activity' && (
+            <ActivityPage
+              key={JSON.stringify([
+                workspace?.project.host,
+                workspace?.project.name,
+                workspace?.project.schema,
+                workspace?.branch,
+              ])}
+              workspace={workspace}
+              busy={busy}
               onConnect={openConnections}
             />
           )}

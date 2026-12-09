@@ -4,6 +4,7 @@ import { hash } from '../engine.js';
 import { getHead, insertBranch, listBranches } from '../repositories/metadataRepository.js';
 import { branchDatabaseUrl, requireWorkspace, workspaceState } from './connectionService.js';
 import { captureSnapshot } from './snapshotService.js';
+import { resetClonedAuditHistory } from '../repositories/auditRepository.js';
 
 async function requireCleanHead() {
   const { project } = requireWorkspace();
@@ -23,7 +24,7 @@ export async function createBranch(input: unknown) {
   const name = String(input ?? '').trim();
   if (!/^[a-z][a-z0-9_-]{0,39}$/.test(name) || name === 'main') {
     throw new Error(
-      'Use 1–40 lowercase letters, digits, hyphens or underscores, starting with a letter.'
+      'Use 1-40 lowercase letters, digits, hyphens or underscores, starting with a letter.'
     );
   }
   const branches = await listBranches(project.id);
@@ -49,6 +50,7 @@ export async function createBranch(input: unknown) {
     if (hash(snapshot) !== hash(head.snapshot)) {
       throw new Error('Source changed during cloning; branch creation cancelled.');
     }
+    await resetClonedAuditHistory(candidate);
     await insertBranch(project.id, name, databaseName, head.id);
     cloned = false;
     return { name, database: databaseName, head: head.id };
