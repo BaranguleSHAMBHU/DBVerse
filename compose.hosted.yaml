@@ -1,0 +1,33 @@
+# Run on a dedicated host. Keep both PostgreSQL ports private.
+services:
+  metadata:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: dbverse
+      POSTGRES_PASSWORD: ${DBVERSE_METADATA_PASSWORD:?Set DBVERSE_METADATA_PASSWORD}
+      POSTGRES_DB: dbverse_meta
+    ports: ['127.0.0.1:5433:5432']
+    volumes: ['metadata:/var/lib/postgresql/data']
+    restart: unless-stopped
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U dbverse -d dbverse_meta']
+      interval: 5s
+      timeout: 3s
+      retries: 15
+  target:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: demo
+      POSTGRES_PASSWORD: ${DBVERSE_TARGET_PASSWORD:?Set DBVERSE_TARGET_PASSWORD}
+      POSTGRES_DB: shop_demo
+    ports: ['127.0.0.1:5434:5432']
+    volumes: ['target:/var/lib/postgresql/data', './db/seed.sql:/docker-entrypoint-initdb.d/01-seed.sql:ro']
+    restart: unless-stopped
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U demo -d shop_demo']
+      interval: 5s
+      timeout: 3s
+      retries: 15
+volumes:
+  metadata:
+  target:

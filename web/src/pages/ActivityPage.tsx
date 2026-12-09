@@ -159,7 +159,7 @@ export default function ActivityPage({ workspace, busy, onConnect }: ActivityPag
               <b>Database:</b> <code>{database}</code>
             </span>
           </div>
-          {activity?.supported && (
+          {activity?.supported && ['localhost', '127.0.0.1'].includes(window.location.hostname) && (
             <div className="audit-command">
               <code>{command}</code>
               <button className="secondary" onClick={copyCommand}>

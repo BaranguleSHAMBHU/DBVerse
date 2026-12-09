@@ -24,10 +24,11 @@ export async function createBranch(input: unknown) {
   const name = String(input ?? '').trim();
   if (!/^[a-z][a-z0-9_-]{0,39}$/.test(name) || name === 'main') {
     throw new Error(
-      'Use 1-40 lowercase letters, digits, hyphens or underscores, starting with a letter.'
+      'Use 1–40 lowercase letters, digits, hyphens or underscores, starting with a letter.'
     );
   }
   const branches = await listBranches(project.id);
+  if (branches.length >= 12) throw new Error('Branch limit reached (12 per workspace).');
   if (branches.some((branch) => branch.name === name)) throw new Error('Branch already exists.');
   const head = await requireCleanHead();
   const source = branches.find((branch) => branch.name === workspaceState.activeBranch);

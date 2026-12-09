@@ -29,6 +29,7 @@ import ConnectionsPage, { type ConnectionForm } from './pages/ConnectionsPage';
 import ActivityPage from './pages/ActivityPage';
 import RecoveryPage from './pages/RecoveryPage';
 import MergePage from './pages/MergePage';
+import { AccountProfile, useAuth } from './components/AuthGate';
 
 const pages = [
   { name: 'Overview', icon: LayoutDashboard, desc: 'Your database, versioned.' },
@@ -83,7 +84,7 @@ export default function App() {
   const [filter, setFilter] = useState('All');
   const [commitOpen, setCommitOpen] = useState(false);
   const [message, setMessage] = useState('');
-  const [author, setAuthor] = useState('Developer');
+  const { user } = useAuth();
   const [from, setFrom] = useState('');
   const [to, setTo] = useState('');
   const [comparison, setComparison] = useState<Change[] | null>(null);
@@ -158,7 +159,10 @@ export default function App() {
 
   function createCommit() {
     return run(async () => {
-      await api('/commits', { message, author });
+      await api('/commits', {
+        message,
+        branch: workspace?.branch,
+      });
       setCommitOpen(false);
       await refresh();
       setNotice('Commit created successfully.');
@@ -262,17 +266,11 @@ export default function App() {
           <div className="local-badge">
             <ShieldCheck size={16} />
             <div>
-              <b>Local environment</b>
-              <small>Private development build</small>
+              <b> Private workspace</b>
+              <small>Account-owned database</small>
             </div>
           </div>
-          <div className="profile">
-            <div className="avatar">DV</div>
-            <div className="grow">
-              <b>Developer</b>
-              <small>DBVerse workspace</small>
-            </div>
-          </div>
+          <AccountProfile />
         </div>
       </aside>
       <main>
@@ -464,11 +462,12 @@ export default function App() {
               busy={busy}
               onFormChange={setForm}
               onConnect={connect}
+              onUpdated={refreshWorkspace}
             />
           )}
           <footer>
-            DBVerse <span>·</span> Local development edition <span>·</span> Built for relational
-            database evolution
+            DBVerse <span>·</span> Research prototype <span>·</span> Built for relational database
+            evolution
           </footer>
         </div>
       </main>
@@ -510,12 +509,7 @@ export default function App() {
             </label>
             <label>
               Author
-              <input
-                required
-                maxLength={100}
-                value={author}
-                onChange={(event) => setAuthor(event.target.value)}
-              />
+              <input value={user.name} readOnly />
             </label>
             <div className="modal-actions">
               <button type="button" className="secondary" onClick={() => setCommitOpen(false)}>

@@ -4,7 +4,7 @@
 
 _Every database change matters._
 
-![Version](https://img.shields.io/badge/version-0.5.0-176752)
+![Version](https://img.shields.io/badge/version-0.6.0-176752)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6)
 ![React](https://img.shields.io/badge/React-20232A)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1)
@@ -84,6 +84,19 @@ DBVerse operates as an external version-control layer without replacing the unde
 - Backward-compatible SHA-256 integrity verification
 - Merge operation audit logging
 - Stale merge preview protection
+
+### Phase 6 — Authentication and Private Workspaces
+
+- PostgreSQL-backed user registration and authentication
+- Salted scrypt password hashing
+- Persistent and revocable user sessions
+- Protected REST API endpoints
+- Account-specific database workspaces
+- Persistent active branch selection
+- Authenticated commit authorship
+- Browser-based sample database editing
+- Same-origin production deployment support
+- Registration and branch resource limits
 
 ## Technology Stack
 

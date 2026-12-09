@@ -3,6 +3,7 @@ import { GitCompare, ShieldCheck } from 'lucide-react';
 import EmptyWorkspace from '../components/EmptyWorkspace';
 import ChangeList from '../components/ChangeList';
 import { api } from '../services/api';
+import { useAuth } from '../components/AuthGate';
 import type { Workspace } from '../types/database';
 import type { MergeChoice, MergePreview, MergeResult } from '../types/merge';
 import './merge.css';
@@ -23,7 +24,7 @@ export default function MergePage({ workspace, busy, onConnect, onMerged }: Merg
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [result, setResult] = useState<MergeResult | null>(null);
-  const [author, setAuthor] = useState('Developer');
+  const { user } = useAuth();
   if (!workspace) return <EmptyWorkspace onConnect={onConnect} />;
   const target = workspace.branch;
   const disabled = busy || loading;
@@ -62,11 +63,7 @@ export default function MergePage({ workspace, busy, onConnect, onMerged }: Merg
   function record() {
     if (!plan || !ready || !plan.readyToRecord) return;
     void run(async () => {
-      const response = await api<MergeResult>('/merge/record', {
-        ...request,
-        token: plan.token,
-        author,
-      });
+      const response = await api<MergeResult>('/merge/record', { ...request, token: plan.token });
       setResult(response);
       setPlan(null);
       setChoices({});
@@ -228,14 +225,9 @@ export default function MergePage({ workspace, busy, onConnect, onMerged }: Merg
                 </div>
                 <label>
                   Commit author
-                  <input
-                    value={author}
-                    onChange={(e) => setAuthor(e.target.value)}
-                    maxLength={100}
-                    disabled={disabled}
-                  />
+                  <input value={user.name} readOnly />
                 </label>
-                <button className="primary" disabled={disabled || !author.trim()} onClick={record}>
+                <button className="primary" disabled={disabled} onClick={record}>
                   Record merge commit
                 </button>
               </>
