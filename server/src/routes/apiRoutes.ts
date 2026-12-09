@@ -5,6 +5,7 @@ import { createCommit, compareVersions, verifyHistory } from '../services/commit
 import { createBranch, switchBranch } from '../services/branchService.js';
 import { getWorkspace, getVersions } from '../services/workspaceService.js';
 import { getActivity, enableActivity } from '../services/auditService.js';
+import { previewRecovery, applyRecovery } from '../services/recoveryService.js';
 
 export const apiRouter = express.Router();
 
@@ -92,5 +93,18 @@ apiRouter.post(
   '/activity/enable',
   route(async (_request, response) => {
     response.json(await exclusive(enableActivity));
+  })
+);
+apiRouter.post(
+  '/recovery/preview',
+  route(async (request, response) => {
+    response.json(await exclusive(() => previewRecovery(request.body)));
+  })
+);
+
+apiRouter.post(
+  '/recovery/apply',
+  route(async (request, response) => {
+    response.json(await exclusive(() => applyRecovery(request.body)));
   })
 );

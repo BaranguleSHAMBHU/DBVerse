@@ -27,6 +27,7 @@ import ComparePage from './pages/ComparePage';
 import BranchesPage from './pages/BranchesPage';
 import ConnectionsPage, { type ConnectionForm } from './pages/ConnectionsPage';
 import ActivityPage from './pages/ActivityPage';
+import RecoveryPage from './pages/RecoveryPage';
 
 const pages = [
   { name: 'Overview', icon: LayoutDashboard, desc: 'Your database, versioned.' },
@@ -44,6 +45,11 @@ const pages = [
     name: 'Activity',
     icon: Activity,
     desc: 'Inspect committed database operations and transaction history.',
+  },
+  {
+    name: 'Recovery',
+    icon: ShieldCheck,
+    desc: 'Restore deleted records and their relational dependencies.',
   },
 ] as const;
 
@@ -415,6 +421,20 @@ export default function App() {
               workspace={workspace}
               busy={busy}
               onConnect={openConnections}
+            />
+          )}
+          {page === 'Recovery' && (
+            <RecoveryPage
+              key={JSON.stringify([
+                workspace?.project.host,
+                workspace?.project.name,
+                workspace?.project.schema,
+                workspace?.branch,
+              ])}
+              workspace={workspace}
+              busy={busy}
+              onConnect={openConnections}
+              onRecovered={refreshWorkspace}
             />
           )}
           {page === 'Connections' && (

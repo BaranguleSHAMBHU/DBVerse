@@ -4,7 +4,7 @@
 
 _Every database change matters._
 
-![Version](https://img.shields.io/badge/version-0.3.0-176752)
+![Version](https://img.shields.io/badge/version-0.4.0-176752)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6)
 ![React](https://img.shields.io/badge/React-20232A)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1)
@@ -54,6 +54,21 @@ DBVerse operates as an external version-control layer without replacing the unde
 - Filterable activity timeline
 - Automatic activity refresh
 - Physical database connection command
+
+### Phase 4 — Dependency-Aware Selective Recovery
+
+- Automatic foreign key dependency discovery
+- Recursive relational dependency resolution
+- Graph-based recovery execution ordering
+- Historical row reconstruction from audit events
+- Recovery preview and explicit confirmation
+- SHA-256 recovery plan fingerprinting
+- Primary key conflict detection
+- Cyclic dependency detection
+- Atomic transactional recovery
+- Rollback on constraint violations
+- Recovery operation auditing
+- Post-recovery data verification
 
 ## Technology Stack
 
@@ -135,12 +150,29 @@ The prototype has successfully detected an externally executed PostgreSQL UPDATE
 
 Further functional validation and performance benchmarking are part of ongoing development.
 
+### Selective Recovery Experiment
+
+A controlled three-table relational dataset was used
+to evaluate dependency-aware recovery following a
+cascading deletion.
+
+| Evaluation parameter                  | Result    |
+| ------------------------------------- | --------- |
+| Deleted records                       | 3         |
+| Automatically identified dependencies | 2         |
+| Successfully restored records         | 3         |
+| Unaffected records preserved          | 3         |
+| Partial restoration on failure        | None      |
+| Duplicate recovery                    | Rejected  |
+| Net differences after recovery        | 0         |
+| Automated unit tests                  | 11 passed |
+
 ## Development Roadmap
 
 - [x] Phase 1 — Foundation and logical version control
 - [x] Phase 2 — Database branching and commit integrity
 - [x] Phase 3 — Continuous change tracking and audit logs
-- [ ] Phase 4 — Dependency-aware selective recovery
+- [x] Phase 4 — Dependency-aware selective recovery
 - [ ] Phase 5 — Three-way merging and conflict detection
 - [ ] Phase 6 — Authentication and security
 - [ ] Phase 7 — Performance evaluation and benchmarking

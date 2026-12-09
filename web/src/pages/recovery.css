@@ -1,0 +1,69 @@
+.recovery-page {
+  display: grid;
+  gap: 18px;
+}
+.recovery-panel {
+  display: grid;
+  gap: 16px;
+}
+.recovery-panel .panel-heading {
+  margin-bottom: 0;
+}
+.recovery-form {
+  display: grid;
+  gap: 14px;
+  align-items: end;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto;
+}
+.recovery-form label {
+  display: grid;
+  gap: 8px;
+}
+.recovery-form input,
+.recovery-form select {
+  width: 100%;
+  min-width: 0;
+}
+.recovery-steps {
+  padding-left: 26px;
+  display: grid;
+  gap: 12px;
+}
+.recovery-steps li {
+  padding: 12px;
+  border: 1px solid #e0e5e8;
+  border-radius: 8px;
+}
+.recovery-steps summary {
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.recovery-steps pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin-top: 12px;
+  padding: 12px;
+  background: #f4f6f8;
+  border-radius: 6px;
+}
+.recovery-references {
+  display: grid;
+  gap: 8px;
+  overflow-wrap: anywhere;
+}
+.recovery-confirm {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.recovery-confirm input {
+  width: auto;
+}
+.recovery-panel > .primary {
+  justify-self: start;
+}
+@media (max-width: 850px) {
+  .recovery-form {
+    grid-template-columns: 1fr;
+  }
+}
