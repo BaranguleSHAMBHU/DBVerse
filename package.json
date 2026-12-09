@@ -12,7 +12,8 @@
     "build": "npm run build -w server && npm run build -w web",
     "test": "npm run test -w server",
     "format": "prettier --write web/src server/src",
-    "format:check": "prettier --check web/src server/src"
+    "format:check": "prettier --check web/src server/src",
+    "benchmark": "npm run benchmark -w server"
   },
   "devDependencies": {
     "concurrently": "^9.1.2",
