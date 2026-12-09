@@ -49,6 +49,7 @@ export async function initializeMetadata(): Promise<void> {
       changes jsonb NOT NULL,
       summary jsonb NOT NULL
     );
+    ALTER TABLE commits ADD COLUMN IF NOT EXISTS merge_parent_id text REFERENCES commits(id);
     CREATE INDEX IF NOT EXISTS commits_project_seq
       ON commits(project_id, seq DESC);
     CREATE TABLE IF NOT EXISTS branches (

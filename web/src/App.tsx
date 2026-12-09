@@ -28,6 +28,7 @@ import BranchesPage from './pages/BranchesPage';
 import ConnectionsPage, { type ConnectionForm } from './pages/ConnectionsPage';
 import ActivityPage from './pages/ActivityPage';
 import RecoveryPage from './pages/RecoveryPage';
+import MergePage from './pages/MergePage';
 
 const pages = [
   { name: 'Overview', icon: LayoutDashboard, desc: 'Your database, versioned.' },
@@ -50,6 +51,11 @@ const pages = [
     name: 'Recovery',
     icon: ShieldCheck,
     desc: 'Restore deleted records and their relational dependencies.',
+  },
+  {
+    name: 'Merge',
+    icon: GitCompare,
+    desc: 'Combine branch changes and resolve database conflicts.',
   },
 ] as const;
 
@@ -435,6 +441,20 @@ export default function App() {
               busy={busy}
               onConnect={openConnections}
               onRecovered={refreshWorkspace}
+            />
+          )}
+          {page === 'Merge' && (
+            <MergePage
+              key={JSON.stringify([
+                workspace?.project.host,
+                workspace?.project.name,
+                workspace?.project.schema,
+                workspace?.branch,
+              ])}
+              workspace={workspace}
+              busy={busy}
+              onConnect={openConnections}
+              onMerged={refreshWorkspace}
             />
           )}
           {page === 'Connections' && (

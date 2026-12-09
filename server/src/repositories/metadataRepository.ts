@@ -13,6 +13,7 @@ export interface CommitRecord {
   id: string;
   project_id: string;
   parent_id: string | null;
+  merge_parent_id?: string | null;
   message: string;
   author: string;
   created_at: Date | string;
@@ -23,7 +24,7 @@ export interface CommitRecord {
 
 type CommitSummary = Pick<
   CommitRecord,
-  'id' | 'parent_id' | 'message' | 'author' | 'created_at' | 'summary'
+  'id' | 'parent_id' | 'merge_parent_id' | 'message' | 'author' | 'created_at' | 'summary'
 >;
 
 export async function ensureMainBranch(projectId: string, database: string) {
@@ -62,9 +63,9 @@ export async function listHistory(projectId: string, branch: string): Promise<Co
     `WITH RECURSIVE lineage AS (
        SELECT c.* FROM commits c JOIN branches b ON b.head_id=c.id
        WHERE b.project_id=$1 AND b.name=$2
-       UNION ALL
-       SELECT c.* FROM commits c JOIN lineage l ON c.id=l.parent_id WHERE c.project_id=$1
-     ) SELECT id, parent_id, message, author, created_at, summary FROM lineage ORDER BY seq DESC`,
+       UNION
+       SELECT c.* FROM commits c JOIN lineage l ON (c.id=l.parent_id OR c.id=l.merge_parent_id) WHERE c.project_id=$1
+     ) SELECT id, parent_id, merge_parent_id, message, author, created_at, summary FROM lineage ORDER BY seq DESC`,
     [projectId, branch]
   );
   return result.rows;
@@ -72,7 +73,7 @@ export async function listHistory(projectId: string, branch: string): Promise<Co
 
 export async function listVersions(projectId: string): Promise<CommitSummary[]> {
   const result = await metadataPool.query<CommitSummary>(
-    `SELECT id, parent_id, message, author, created_at, summary
+    `SELECT id, parent_id, merge_parent_id, message, author, created_at, summary
      FROM commits WHERE project_id=$1 ORDER BY seq DESC`,
     [projectId]
   );
@@ -101,8 +102,8 @@ export async function insertCommit(
   branch: string
 ) {
   await connection.query(
-    `INSERT INTO commits(id, project_id, parent_id, message, author, created_at, snapshot, changes, summary)
-     VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9)`,
+    `INSERT INTO commits(id, project_id, parent_id, message, author, created_at, snapshot, changes, summary, merge_parent_id)
+     VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)`,
     [
       commit.id,
       commit.project_id,
@@ -113,6 +114,7 @@ export async function insertCommit(
       JSON.stringify(commit.snapshot),
       JSON.stringify(commit.changes),
       JSON.stringify(commit.summary),
+      commit.merge_parent_id ?? null,
     ]
   );
   await connection.query('UPDATE branches SET head_id=$1 WHERE project_id=$2 AND name=$3', [

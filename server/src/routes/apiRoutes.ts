@@ -6,6 +6,7 @@ import { createBranch, switchBranch } from '../services/branchService.js';
 import { getWorkspace, getVersions } from '../services/workspaceService.js';
 import { getActivity, enableActivity } from '../services/auditService.js';
 import { previewRecovery, applyRecovery } from '../services/recoveryService.js';
+import { previewMerge, applyMerge, recordMerge } from '../services/mergeService.js';
 
 export const apiRouter = express.Router();
 
@@ -106,5 +107,26 @@ apiRouter.post(
   '/recovery/apply',
   route(async (request, response) => {
     response.json(await exclusive(() => applyRecovery(request.body)));
+  })
+);
+
+apiRouter.post(
+  '/merge/preview',
+  route(async (request, response) => {
+    response.json(await exclusive(() => previewMerge(request.body)));
+  })
+);
+
+apiRouter.post(
+  '/merge/apply',
+  route(async (request, response) => {
+    response.json(await exclusive(() => applyMerge(request.body)));
+  })
+);
+
+apiRouter.post(
+  '/merge/record',
+  route(async (request, response) => {
+    response.json(await exclusive(() => recordMerge(request.body)));
   })
 );

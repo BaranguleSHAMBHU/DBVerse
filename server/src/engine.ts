@@ -1,6 +1,11 @@
 import { createHash } from 'node:crypto';
 export type Row = Record<string, string | null>;
-export type Column = { name: string; type: string; nullable: boolean; default: string | null };
+export type Column = {
+  name: string;
+  type: string;
+  nullable: boolean;
+  default: string | null;
+};
 export type Table = {
   name: string;
   columns: Column[];
@@ -8,7 +13,10 @@ export type Table = {
   constraints: string[];
   rows: Row[];
 };
-export type Snapshot = { schema: string; tables: Table[] };
+export type Snapshot = {
+  schema: string;
+  tables: Table[];
+};
 export type Change = {
   kind: 'INSERT' | 'UPDATE' | 'DELETE' | 'SCHEMA';
   table: string;
@@ -85,28 +93,33 @@ export function diff(a: Snapshot, b: Snapshot): Change[] {
   }
   return out;
 }
-
-// Keep the Sprint 1 commit encoding for backward-compatible integrity checks.
-export function verifyCommit(c: {
-  id: string;
+// Older commits omit the second parent from their hash payload.
+export interface CommitHashInput {
   project_id: string;
   parent_id: string | null;
+  merge_parent_id?: string | null;
   message: string;
   author: string;
   created_at: string | Date;
   snapshot: Snapshot;
   changes: Change[];
-}): boolean {
-  return (
-    c.id ===
-    hash({
-      project: c.project_id,
-      parent_id: c.parent_id,
-      message: c.message,
-      author: c.author,
-      created_at: new Date(c.created_at).toISOString(),
-      snapshot: c.snapshot,
-      changes: c.changes,
-    })
-  );
+}
+export function commitHash(c: CommitHashInput): string {
+  return hash({
+    project: c.project_id,
+    parent_id: c.parent_id,
+    ...(c.merge_parent_id ? { merge_parent_id: c.merge_parent_id } : {}),
+    message: c.message,
+    author: c.author,
+    created_at: new Date(c.created_at).toISOString(),
+    snapshot: c.snapshot,
+    changes: c.changes,
+  });
+}
+export function verifyCommit(
+  c: CommitHashInput & {
+    id: string;
+  }
+): boolean {
+  return c.id === commitHash(c);
 }

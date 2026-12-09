@@ -29,6 +29,7 @@ export interface Change {
 export interface Commit {
   id: string;
   parent_id: string | null;
+  merge_parent_id?: string | null;
   message: string;
   author: string;
   created_at: string;

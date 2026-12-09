@@ -83,7 +83,12 @@ export async function verifyHistory() {
   const seen = new Set<string>();
   const failures: string[] = [];
   for (const record of records) {
-    if (!verifyCommit(record) || (record.parent_id !== null && !seen.has(record.parent_id))) {
+    if (
+      !verifyCommit(record) ||
+      (record.parent_id !== null && !seen.has(record.parent_id)) ||
+      (record.merge_parent_id != null &&
+        (!seen.has(record.merge_parent_id) || record.merge_parent_id === record.parent_id))
+    ) {
       failures.push(record.id);
     }
     seen.add(record.id);
